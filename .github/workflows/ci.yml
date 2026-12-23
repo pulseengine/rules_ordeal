@@ -37,3 +37,7 @@ jobs:
       # repo must refuse with a clear message; at 0.37.0 it still downloads.
       - name: Intel macOS refusal from ordeal v0.38.0 (control at 0.37.0)
         run: tests/intel_mac_refusal.sh
+
+      # The version a project gets when it names none: read from a real gate.
+      - name: Default ordeal version
+        run: tests/default_version.sh

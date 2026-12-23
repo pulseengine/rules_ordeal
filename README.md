@@ -40,7 +40,7 @@ git_override(
 # Configure the ordeal toolchain — downloads the pinned, sha256-verified
 # release binary for the host platform.
 ordeal = use_extension("@rules_ordeal//ordeal:extensions.bzl", "ordeal")
-ordeal.toolchain(version = "0.16.1")
+ordeal.toolchain(version = "0.39.1")
 use_repo(ordeal, "ordeal_toolchains")
 register_toolchains("@ordeal_toolchains//:all")
 ```
@@ -62,7 +62,7 @@ ordeal_check(
 
 ```
 $ bazel test //:smoke
-=== ordeal check gate (ordeal 0.16.1) ===
+=== ordeal check gate (ordeal 0.39.1) ===
 PASS  unsat.smt2: unsat (checker-validated LRAT certificate)
 === PASSED ===
 ```
@@ -100,22 +100,25 @@ exported from `defs.bzl` too.
 ## Pinned versions
 
 `ordeal.toolchain(version = ...)` resolves against a built-in table of
-sha256 hashes taken from the release's `SHA256SUMS.txt`:
+sha256 hashes taken from each release's `SHA256SUMS.txt`. The table is
+`_KNOWN_VERSIONS` in [`ordeal/extensions.bzl`](ordeal/extensions.bzl); without
+a version you get `_DEFAULT_VERSION` from the same file.
 
-| Version | Platform | SHA-256 |
-|---------|----------|---------|
-| 0.16.1 | aarch64-apple-darwin | `9811c813b5b6bddaaf63b8b9cd99629e0b38e37a168bdffdfa12967b3de65f68` |
-| 0.16.1 | x86_64-apple-darwin | `766524b60df9bfc53af09b94de1de7e66acc4ae4fadca2e48a22ce25f2e1d442` |
-| 0.16.1 | aarch64-unknown-linux-gnu | `e5ca8836b63030379bd3a2ec1ed9139f81347feb6ab95237e9157311bf5a84cf` |
-| 0.16.1 | x86_64-unknown-linux-gnu | `07d93c971a4d2ee751de741fb865df2d4360f6005fb5a63e5ab6cc24bab9e1c2` |
+**Do not pin a version below 0.22.1.** ordeal 0.2.0 up to, but not including,
+0.22.1 can report a wrong `unsat` for shifts and rotations at widths that are
+not a power of two
+([GHSA-xfxf-qxr3-435x](https://github.com/pulseengine/ordeal/security/advisories/GHSA-xfxf-qxr3-435x)).
+Up to 0.39.0, `ordeal verus` could also report success for a log that joins
+several obligations although one of them was false. The older hashes stay in
+the table so that existing pins still resolve.
 
 For versions not in the table, pass per-platform hashes explicitly:
-`ordeal.toolchain(version = "0.17.0", sha256 = {"aarch64-apple-darwin": "..."})`.
+`ordeal.toolchain(version = "X.Y.Z", sha256 = {"aarch64-apple-darwin": "..."})`.
 
 **No Intel macOS from ordeal v0.38.0 on.** ordeal no longer publishes
 `x86_64-apple-darwin` (Intel macOS) archives from v0.38.0. On an Intel Mac,
-a v0.38.0 or later pin fails when the toolchain is resolved, with a message
-saying so. Intel Mac users: build from source, or pin 0.37.0 or older.
+a v0.38.0 or later pin, or naming no version, fails when the toolchain is
+resolved, with a message saying so. Intel Mac users: build from source, or pin 0.37.0 or older.
 
 ## Examples
 

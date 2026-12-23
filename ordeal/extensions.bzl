@@ -12,6 +12,13 @@ load("//ordeal/private:repo.bzl", "ordeal_release")
 _KNOWN_VERSIONS = {
     # No x86_64-apple-darwin from 0.38.0: ordeal publishes no Intel macOS archive
     # (repo.bzl refuses that host with a message).
+    "0.39.1": {
+        "sha256": {
+            "aarch64-apple-darwin": "eba9343959a711d8e865636c050d83ee0a59db33df3774d0c00b0c15fe09af76",
+            "aarch64-unknown-linux-gnu": "1194ad361ce9b555659b9bc452d1ca97a0dfe2ec303502c5a7663adfa4417186",
+            "x86_64-unknown-linux-gnu": "c9e914f73b831208488edc3ce05c3344d6a1f7d52762bfefdfa954bbfea5ba35",
+        },
+    },
     "0.38.1": {
         "sha256": {
             "aarch64-apple-darwin": "7b86bb4fa8cda74e81057371c6a4b9e39512fd38024dbb4668c92ee8e4466bbf",
@@ -228,7 +235,7 @@ _KNOWN_VERSIONS = {
     },
 }
 
-_DEFAULT_VERSION = "0.38.1"
+_DEFAULT_VERSION = "0.39.1"
 
 _PLATFORMS = [
     "aarch64-apple-darwin",
